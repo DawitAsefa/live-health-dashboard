@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Service Health Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1.6.1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+    <script src="/js/websocket.js"></script>
+</head>
+<body>
+<h1>Service Health Dashboard</h1>
+<table border="1" id="statusTable">
+    <thead>
+    <tr>
+        <th>Service Name</th>
+        <th>Status</th>
+        <th>Last Checked</th>
+    </tr>
+    </thead>
+    <tbody id="serviceBody">
+    <tr th:each="service : ${services}" th:id="${service.name.replaceAll(' ', '')}">
+        <td th:text="${service.name}">Service Name</td>
+        <td th:text="${service.up ? 'UP' : 'DOWN'}"></td>
+        <td th:text="${service.lastChecked}">Timestamp</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
